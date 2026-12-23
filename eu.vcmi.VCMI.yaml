@@ -366,7 +366,7 @@ modules:
           project-id: 5456
           stable-only: true
           tag-template: $version
-        tag: 1.8.0
+        #tag: 1.8.0
       - type: file
         path: add_changelog_to_metainfo.py
       - type: inline
