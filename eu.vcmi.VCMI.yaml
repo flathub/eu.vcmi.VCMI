@@ -32,8 +32,7 @@ modules:
   - name: boost
     buildsystem: simple
     build-commands:
-      - ./bootstrap.sh --prefix=/app 
-        --with-libraries=program_options,filesystem,thread,locale,date_time,atomic,iostreams
+      - ./bootstrap.sh --prefix=/app --with-libraries=program_options,filesystem,thread,locale,date_time,atomic,iostreams
       - ./b2
       - ./b2 install
     sources:
@@ -44,8 +43,7 @@ modules:
           type: anitya
           project-id: 6845
           stable-only: true
-          url-template: 
-            https://archives.boost.io/release/$version/source/boost_${major}_${minor}_$patch.zip
+          url-template: https://archives.boost.io/release/$version/source/boost_${major}_${minor}_$patch.zip
 
   - name: minizip
     subdir: contrib/minizip
@@ -95,8 +93,8 @@ modules:
     builddir: true
     sources:
       - type: archive
-        url: https://github.com/libsdl-org/SDL/releases/download/release-3.4.16/SDL3-3.4.16.tar.gz
-        sha256: 7322236cd12090c3eb40b9728be4d49c76f66ad17d04369584d4ecad5cf77c68
+        url: https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
+        sha256: 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
         x-checker-data:
           type: anitya
           project-id: 375746
@@ -116,8 +114,8 @@ modules:
     builddir: true
     sources:
       - type: archive
-        url: https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.6/SDL3_image-3.4.6.tar.gz
-        sha256: d2e4637ae700f72e5196b8fbd749850ed2e5e1e09c5a5be8d06ff55aaccf3b01
+        url: https://github.com/libsdl-org/SDL_image/releases/download/release-3.4.10/SDL3_image-3.4.10.tar.gz
+        sha256: 081f583c499b34e0b573d84b7e13cdb6f74328eb35510e1a38504f22a20f7ebb
         x-checker-data:
           type: anitya
           project-id: 4781
@@ -198,8 +196,8 @@ modules:
     builddir: true
     sources:
       - type: archive
-        url: https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.4/SDL3_mixer-3.2.4.tar.gz
-        sha256: 182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901
+        url: https://github.com/libsdl-org/SDL_mixer/releases/download/release-3.2.6/SDL3_mixer-3.2.6.tar.gz
+        sha256: 21ae2d101350e0aae075383c01a51aa5a66f18bf87181fd83df1707926b50569
         x-checker-data:
           type: anitya
           project-id: 4782
@@ -247,27 +245,23 @@ modules:
       - type: archive
         only-arches:
           - x86_64
-        url: 
-          https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-amd64.tar.gz
         sha256: b1b952cf00581713d9141f571b1855bc40fc766061ea97e51bba6f48efa0ddac
         x-checker-data:
           type: anitya
           project-id: 2589
           stable-only: true
-          url-template: 
-            https://github.com/jgm/pandoc/releases/download/$version/pandoc-$version-linux-amd64.tar.gz
+          url-template: https://github.com/jgm/pandoc/releases/download/$version/pandoc-$version-linux-amd64.tar.gz
       - type: archive
         only-arches:
           - aarch64
-        url: 
-          https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz
+        url: https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-linux-arm64.tar.gz
         sha256: 715e5137b7594c243c4f5462ebae6d62d9d3f5bfa826f4ae833ade5e40a07052
         x-checker-data:
           type: anitya
           project-id: 2589
           stable-only: true
-          url-template: 
-            https://github.com/jgm/pandoc/releases/download/$version/pandoc-$version-linux-arm64.tar.gz
+          url-template: https://github.com/jgm/pandoc/releases/download/$version/pandoc-$version-linux-arm64.tar.gz
 
   - name: libsquish
     buildsystem: cmake-ninja
@@ -304,8 +298,7 @@ modules:
       - cp -r --no-target-directory ./lib /app/lib
     sources:
       - type: archive
-        url: 
-          https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz
+        url: https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-x64-1.32.0.tgz
         sha256: bb169b7e374731730d2ae406fb39de7be4b315f413a9132efe896261c31bb503
         only-arches:
           - x86_64
@@ -318,8 +311,7 @@ modules:
             | select(.name == ("onnxruntime-linux-x64-" + $version + ".tgz"))
             | .browser_download_url
       - type: archive
-        url: 
-          https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-aarch64-1.32.0.tgz
+        url: https://github.com/microsoft/onnxruntime/releases/download/v1.32.0/onnxruntime-linux-aarch64-1.32.0.tgz
         sha256: 81a46251dd90da4122f4b9ceb4433f836fbc79ee1eddffca7c09033af81a1939
         only-arches:
           - aarch64
@@ -360,7 +352,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/vcmi/vcmi
-        commit: bf3ddc82fd42802bce3fe843d61f6c771d142bb2
+        tag: 1.7.5
+        commit: 6901839ae9760dfcd1d5ff2c4aa4ef6968fee752
         x-checker-data:
           type: anitya
           project-id: 5456
