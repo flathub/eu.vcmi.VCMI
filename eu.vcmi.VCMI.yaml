@@ -352,14 +352,13 @@ modules:
     sources:
       - type: git
         url: https://github.com/vcmi/vcmi
-        tag: 1.7.5
-        commit: 6901839ae9760dfcd1d5ff2c4aa4ef6968fee752
+        commit: 319be551f5c51e131728c87e13c53e76b638150d
         x-checker-data:
           type: anitya
           project-id: 5456
           stable-only: true
           tag-template: $version
-        #tag: 1.8.0
+        tag: 1.8.0
       - type: file
         path: add_changelog_to_metainfo.py
       - type: inline
